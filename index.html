@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haleh Hajyasini</title>
+  <meta name="description" content="Personal website for Haleh Hajyasini, architect and architectural historian.">
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --paper: #efe9dd;
+      --paper-2: #f8f5ee;
+      --ink: #211f1a;
+      --soft-ink: #4d4838;
+      --muted: #756f5f;
+      --line: rgba(33, 31, 26, 0.2);
+      --line-strong: rgba(33, 31, 26, 0.32);
+      --green: #2f4535;
+      --wine: #6d2b2b;
+      --blue: #233b7a;
+      --max: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(33, 31, 26, 0.04) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(33, 31, 26, 0.04) 1px, transparent 1px);
+      background-size: 72px 72px;
+      opacity: 0.55;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site {
+      min-height: 100vh;
+      animation: fade-in 420ms ease both;
+    }
+
+    .wrap {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding-inline: clamp(20px, 4vw, 48px);
+    }
+
+    .kicker,
+    .mono,
+    nav,
+    figcaption,
+    .tag,
+    .meta,
+    .section-marker,
+    .contact-link {
+      font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: clamp(28px, 6vw, 64px);
+      margin-bottom: clamp(24px, 4vw, 36px);
+      color: var(--green);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.9fr);
+      gap: clamp(28px, 5vw, 56px);
+      align-items: end;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 24px;
+      font-weight: 300;
+      font-size: clamp(48px, 8vw, 104px);
+      line-height: 0.94;
+      letter-spacing: 0;
+      max-width: 10ch;
+    }
+
+    .lede {
+      max-width: 48ch;
+      margin-bottom: 0;
+      color: var(--soft-ink);
+      font-size: clamp(20px, 2.4vw, 27px);
+      line-height: 1.48;
+      font-style: italic;
+    }
+
+    .portrait-plate {
+      margin: 0;
+    }
+
+    .portrait {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 48% 42%;
+      border: 1px solid var(--line-strong);
+      background: var(--paper-2);
+    }
+
+    .plate-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      line-height: 1.4;
+    }
+
+    .archive-band {
+      margin-top: clamp(40px, 6vw, 64px);
+      margin-bottom: clamp(52px, 8vw, 84px);
+    }
+
+    .archive-plate {
+      min-height: clamp(240px, 36vw, 430px);
+      border: 1px solid var(--line-strong);
+      background:
+        linear-gradient(135deg, rgba(47, 69, 53, 0.12), rgba(109, 43, 43, 0.08)),
+        repeating-linear-gradient(90deg, transparent 0 30px, rgba(33, 31, 26, 0.07) 30px 31px),
+        repeating-linear-gradient(0deg, transparent 0 30px, rgba(33, 31, 26, 0.06) 30px 31px),
+        var(--paper-2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .archive-plate::before,
+    .archive-plate::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(35, 59, 122, 0.35);
+      inset: 13%;
+    }
+
+    .archive-plate::after {
+      inset: auto 9% 15% auto;
+      width: 28%;
+      height: 46%;
+      border-color: rgba(109, 43, 43, 0.38);
+      background: rgba(248, 245, 238, 0.36);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-block: 1px solid var(--line);
+      background: rgba(239, 233, 221, 0.94);
+      backdrop-filter: blur(8px);
+    }
+
+    nav .wrap {
+      display: flex;
+      gap: 20px 28px;
+      flex-wrap: wrap;
+      padding-block: 14px;
+      font-size: 11.5px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      color: #635e51;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--ink);
+    }
+
+    main {
+      padding-block: clamp(56px, 8vw, 88px) 120px;
+    }
+
+    section {
+      scroll-margin-top: 88px;
+      margin-bottom: clamp(72px, 10vw, 112px);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: clamp(28px, 5vw, 56px);
+    }
+
+    .section-marker {
+      color: var(--green);
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .bio p {
+      max-width: 58ch;
+      color: #2d2a20;
+      font-size: clamp(21px, 2.3vw, 28px);
+      line-height: 1.58;
+      font-weight: 300;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      border: 1px solid rgba(33, 31, 26, 0.24);
+      border-radius: 999px;
+      padding: 6px 13px;
+      color: #55503f;
+      background: rgba(248, 245, 238, 0.42);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-weight: 300;
+      font-size: clamp(34px, 5vw, 48px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .plate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px 32px;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    .visual {
+      min-height: 320px;
+      border: 1px solid var(--line-strong);
+      background:
+        linear-gradient(135deg, rgba(47, 69, 53, 0.14), transparent 58%),
+        linear-gradient(315deg, rgba(35, 59, 122, 0.11), transparent 54%),
+        var(--paper-2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(33, 31, 26, 0.18);
+    }
+
+    .visual::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 22px;
+      bottom: 20px;
+      max-width: 24ch;
+      color: rgba(33, 31, 26, 0.62);
+      font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.4;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project-firm {
+      margin-top: 6px;
+      color: #625c4b;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .pub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .pub-figure .visual {
+      min-height: 240px;
+    }
+
+    .pub-figure figcaption {
+      margin-top: 12px;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .pub-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      color: var(--green);
+      font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .pub-title {
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .pub-venue {
+      margin-top: 6px;
+      color: #625c4b;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 42px;
+    }
+
+    .event-figure .visual {
+      min-height: 160px;
+    }
+
+    .talk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 56px;
+    }
+
+    .line-item {
+      padding: 16px 0;
+      border-top: 1px solid rgba(33, 31, 26, 0.16);
+    }
+
+    .line-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+    }
+
+    .line-title strong {
+      font-size: 19px;
+      line-height: 1.36;
+      font-weight: 400;
+    }
+
+    .line-title .meta {
+      flex: none;
+      color: #817b69;
+      font-size: 11px;
+    }
+
+    .line-sub {
+      margin-top: 4px;
+      color: #625c4b;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .stack .line-item:first-child {
+      border-top-color: var(--line);
+    }
+
+    .compact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px;
+    }
+
+    .minor-head {
+      margin-bottom: 12px;
+      color: #817b69;
+      font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .skill-group {
+      margin-bottom: 16px;
+    }
+
+    .skill-label {
+      margin-bottom: 4px;
+      color: #817b69;
+      font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .skill-value {
+      color: var(--soft-ink);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .contact-link {
+      display: block;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(33, 31, 26, 0.2);
+      text-decoration: none;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-link:hover,
+    .contact-link:focus-visible {
+      color: var(--green);
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 36px;
+      color: #6d6758;
+      font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .section-grid,
+      .compact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        max-width: 12ch;
+      }
+
+      .portrait {
+        aspect-ratio: 16 / 11;
+        object-position: 50% 36%;
+      }
+
+      .section-marker {
+        margin-bottom: -12px;
+      }
+
+      .pub-grid,
+      .event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topline {
+        letter-spacing: 0.16em;
+      }
+
+      nav {
+        position: static;
+      }
+
+      nav .wrap {
+        gap: 12px 18px;
+        font-size: 10.5px;
+      }
+
+      .archive-band {
+        margin-bottom: 48px;
+      }
+
+      main {
+        padding-top: 48px;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .plate-grid,
+      .pub-grid,
+      .event-grid,
+      .talk-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .visual {
+        min-height: 240px;
+      }
+
+      .line-title {
+        display: block;
+      }
+
+      .line-title .meta {
+        display: block;
+        margin-top: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header class="wrap">
+      <div class="topline">
+        <span>Haleh Hajyasini - Portfolio</span>
+        <span>Tehran - est. 2006</span>
+      </div>
+
+      <div class="hero">
+        <div>
+          <h1>Architect &amp; architectural historian.</h1>
+          <p class="lede">Rethinking how the history of Iranian architecture has been written across modern scholarship, orientalist constructs, and the digital archive.</p>
+        </div>
+        <figure class="portrait-plate">
+          <img class="portrait" src="avatar.jpg" alt="Portrait of Haleh Hajyasini">
+          <figcaption class="plate-caption">
+            <span>Pl. 01 - Haleh Hajyasini</span>
+            <span>Fig. i</span>
+          </figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="wrap archive-band">
+      <div class="archive-plate" aria-hidden="true"></div>
+      <div class="plate-caption">
+        <span>Pl. 02 - Selected work, publications, and archival research</span>
+        <span>Fig. ii</span>
+      </div>
+    </div>
+
+    <nav aria-label="Primary">
+      <div class="wrap">
+        <a href="#about">About</a>
+        <a href="#practice">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#talks">Talks</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <section id="about" class="section-grid">
+        <div class="section-marker">Section 01 - About</div>
+        <div class="bio">
+          <p>Haleh Hajyasini is an architect and architectural historian based in Tehran. Her research reexamines the historiography of Iranian architecture: how its narratives, its periodizations, and the category of "traditional architecture" were assembled across the modern era.</p>
+          <p>She holds a PhD in Architecture from Tehran University of Art, where her dissertation traced these questions to their nineteenth- and twentieth-century origins. Alongside her scholarship she works at the intersection of architectural history and the digital humanities, digitizing private photographic archives of Iran's monuments, and has practiced architecture for over fifteen years.</p>
+          <div class="tags" aria-label="Research focus">
+            <span class="tag">Historiography</span>
+            <span class="tag">Iranian architecture</span>
+            <span class="tag">Digital humanities</span>
+            <span class="tag">Qajar studies</span>
+            <span class="tag">Photographic archives</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="practice">
+        <div class="section-head">
+          <h2>Selected Projects</h2>
+          <div class="section-marker">Section 02 - Practice</div>
+        </div>
+        <div class="plate-grid">
+          <figure>
+            <div class="visual" data-label="Tower / facade study"></div>
+            <figcaption class="plate-caption">
+              <span>Pl. 03 - Golestan Commercial-Administrative Tower (redesign)</span>
+              <span>2025-</span>
+            </figcaption>
+            <div class="project-firm">Ayin Tadbir Consulting Engineers</div>
+          </figure>
+
+          <figure>
+            <div class="visual" data-label="Site &amp; buildings"></div>
+            <figcaption class="plate-caption">
+              <span>Pl. 04 - Persian Gulf Desalination Complex</span>
+              <span>2021-23</span>
+            </figcaption>
+            <div class="project-firm">Marv Engineering Group, Bandar Abbas</div>
+          </figure>
+
+          <figure>
+            <div class="visual" data-label="Hospital project"></div>
+            <figcaption class="plate-caption">
+              <span>Pl. 05 - Barakat Hospital</span>
+              <span>2013-19</span>
+            </figcaption>
+            <div class="project-firm">Barfarzist Engineering Co.</div>
+          </figure>
+
+          <figure>
+            <div class="visual" data-label="Transit / station"></div>
+            <figcaption class="plate-caption">
+              <span>Pl. 06 - Ahvaz Urban Railway</span>
+              <span>2007-08</span>
+            </figcaption>
+            <div class="project-firm">Bavand Consulting Engineers</div>
+          </figure>
+        </div>
+      </section>
+
+      <section id="publications">
+        <div class="section-head">
+          <h2>Publications</h2>
+          <div class="section-marker">Section 03 - Writing</div>
+        </div>
+        <div class="pub-grid">
+          <figure class="pub-figure">
+            <div class="visual" data-label="Journal"></div>
+            <figcaption>
+              <div class="pub-meta"><span>Journal</span><span>2025</span></div>
+              <div class="pub-title">The Emergence of Me'mari-ye Sonnati in Iranian Architectural Discourse</div>
+              <div class="pub-venue">Iranian Studies, Cambridge University Press, forthcoming</div>
+            </figcaption>
+          </figure>
+
+          <figure class="pub-figure">
+            <div class="visual" data-label="Review"></div>
+            <figcaption>
+              <div class="pub-meta"><span>Review</span><span>2025</span></div>
+              <div class="pub-title">Reframing Heritage Through Digital Scholarship: The Online Exhibition of Emamzadeh Yahya</div>
+              <div class="pub-venue">MELA Notepad, 2025</div>
+            </figcaption>
+          </figure>
+
+          <figure class="pub-figure">
+            <div class="visual" data-label="Article spread"></div>
+            <figcaption>
+              <div class="pub-meta"><span>Journal</span><span>2024</span></div>
+              <div class="pub-title">The Emergence of a Comprehensive Narrative of Iranian Architectural History: Three Works from the 1930s</div>
+              <div class="pub-venue">Contemporary Urban &amp; Architectural Heritage, 2(1), 15-52, with M. Kiani</div>
+            </figcaption>
+          </figure>
+
+          <figure class="pub-figure">
+            <div class="visual" data-label="Persian journal"></div>
+            <figcaption>
+              <div class="pub-meta"><span>Journal</span><span>2021</span></div>
+              <div class="pub-title">Introduction to the Types of Academic Books in Architecture &amp; Interior Architecture</div>
+              <div class="pub-venue">Andishname-ye Memari-ye Dakheli, no. 1, 63-80</div>
+            </figcaption>
+          </figure>
+
+          <figure class="pub-figure">
+            <div class="visual" data-label="Book chapter"></div>
+            <figcaption>
+              <div class="pub-meta"><span>Translation</span><span>2018</span></div>
+              <div class="pub-title">The Jami Mosque and Tomb of Cambay, Gujarat</div>
+              <div class="pub-venue">Elizabeth Lambourn, trans., in Architecture, ed. M. Qayyoomi Bidhendi, SAMT, 308-343</div>
+            </figcaption>
+          </figure>
+
+          <figure class="pub-figure">
+            <div class="visual" data-label="Chapter"></div>
+            <figcaption>
+              <div class="pub-meta"><span>Chapter</span><span>2013</span></div>
+              <div class="pub-title">"Gates"</div>
+              <div class="pub-venue">In Sima-ye Tehran, vol. 2, Semsar &amp; Saraeian, Zariran, 18-29</div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="talks">
+        <div class="section-head">
+          <h2>Talks &amp; Events</h2>
+          <div class="section-marker">Section 04 - Lectures</div>
+        </div>
+
+        <div class="event-grid">
+          <figure class="event-figure">
+            <div class="visual" data-label="AIS 14th Biennial"></div>
+            <figcaption class="plate-caption"><span>Mexico City, 2024</span><span>Fig. iii</span></figcaption>
+          </figure>
+          <figure class="event-figure">
+            <div class="visual" data-label="ASPS 10th Biennial"></div>
+            <figcaption class="plate-caption"><span>Tashkent, 2025</span><span>Fig. iv</span></figcaption>
+          </figure>
+          <figure class="event-figure">
+            <div class="visual" data-label="Digital Humanities"></div>
+            <figcaption class="plate-caption"><span>Tehran, 2025</span><span>Fig. v</span></figcaption>
+          </figure>
+          <figure class="event-figure">
+            <div class="visual" data-label="Historiography Colloquium"></div>
+            <figcaption class="plate-caption"><span>Trondheim, 2015</span><span>Fig. vi</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="talk-grid">
+          <div class="stack">
+            <article class="line-item">
+              <div class="line-title"><strong>Key Notions of "Iranian Architecture" in Twentieth-Century Scholarship</strong><span class="meta">Aug 2026</span></div>
+              <div class="line-sub">Association for Iranian Studies, 15th Biennial, Utrecht</div>
+            </article>
+            <article class="line-item">
+              <div class="line-title"><strong>Visualizing a Discipline: Digital Tools and the Historiography of Iranian Architecture</strong><span class="meta">Apr 2026</span></div>
+              <div class="line-sub">5th Biennial Symposia Iranica, in absentia, Scotland</div>
+            </article>
+            <article class="line-item">
+              <div class="line-title"><strong>Revisiting the Historiography of Persian Architecture: A Digital Humanities Approach</strong><span class="meta">Aug 2025</span></div>
+              <div class="line-sub">10th Biennial ASPS Conference, Tashkent</div>
+            </article>
+            <article class="line-item">
+              <div class="line-title"><strong>Private Archives at Nowruzgan: The Farhangi Photographic Collection</strong><span class="meta">Feb 2025</span></div>
+              <div class="line-sub">Digital Humanities &amp; Art History Conference, Tehran</div>
+            </article>
+          </div>
+          <div class="stack">
+            <article class="line-item">
+              <div class="line-title"><strong>The Invention of "Traditional Architecture": Orientalist Constructs in Iranian Historiography</strong><span class="meta">Aug 2024</span></div>
+              <div class="line-sub">Association for Iranian Studies, 14th Biennial, Mexico City</div>
+            </article>
+            <article class="line-item">
+              <div class="line-title"><strong>Early Narratives and Enduring Impacts: Persian Architecture in the World Architectural Histories</strong><span class="meta">May 2024</span></div>
+              <div class="line-sub">DocTalks Online Series, online</div>
+            </article>
+            <article class="line-item">
+              <div class="line-title"><strong>Digitizing the Adel Farhangi Photographic Archive of Iran's Monuments</strong><span class="meta">Apr 2024</span></div>
+              <div class="line-sub">Virtual Islamic Art History Seminar Series, online</div>
+            </article>
+            <article class="line-item">
+              <div class="line-title"><strong>Iranian Architectural Historiography in the Qajar Era</strong><span class="meta">Oct 2023</span></div>
+              <div class="line-sub">Association for Iranian Studies, Online Symposium</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="teaching" class="section-grid">
+        <div class="section-marker">Section 05 - Teaching &amp; Research</div>
+        <div class="stack">
+          <article class="line-item">
+            <div class="line-title"><strong>Tehran University of Art - Architecture &amp; Urban Planning</strong><span class="meta">2015-2023</span></div>
+            <div class="line-sub">Basic Design, Research Methods, History of World Architecture, Introduction to Architectural Historiography, Research in Iranian Islamic Architecture, Comparative Studies of Islamic-World Architecture</div>
+          </article>
+          <article class="line-item">
+            <div class="line-title"><strong>Islamic Azad University - Roudehen Branch</strong><span class="meta">2012-2015</span></div>
+            <div class="line-sub">Architectural Design I, Design Fundamentals, Visual Arts Fundamentals, Materials, Introduction to World Architecture, History of Decorative Architecture</div>
+          </article>
+          <article class="line-item">
+            <div class="line-title"><strong>Pars University</strong><span class="meta">2017-2018</span></div>
+            <div class="line-sub">History of Decorative Architecture, Research Methods in Architecture (MA)</div>
+          </article>
+          <article class="line-item">
+            <div class="line-title"><strong>Secretary, First International Conference on Digital Humanities &amp; Art History</strong><span class="meta">2023-</span></div>
+            <div class="line-sub">Nowruzgan Institute for Digital Humanities</div>
+          </article>
+          <article class="line-item">
+            <div class="line-title"><strong>Compilation &amp; translation of the "History of Design" article collection</strong><span class="meta">2024</span></div>
+            <div class="line-sub">Iran Design Heritage Institute</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="education" class="section-grid">
+        <div class="section-marker">Section 06 - Education</div>
+        <div class="stack">
+          <article class="line-item">
+            <div class="line-title"><strong>PhD, Architecture</strong><span class="meta">2021</span></div>
+            <div class="line-sub">Tehran University of Art. Dissertation: Rethinking the Historiography of Iranian Architecture</div>
+          </article>
+          <article class="line-item">
+            <div class="line-title"><strong>MA, Iranian Architecture Studies</strong><span class="meta">2011</span></div>
+            <div class="line-sub">Art University of Isfahan. Thesis: A Formal Analysis of the Gates of Tehran in the Qajar Period</div>
+          </article>
+          <article class="line-item">
+            <div class="line-title"><strong>BArch, Architectural Engineering</strong><span class="meta">2006</span></div>
+            <div class="line-sub">Islamic Azad University, Tabriz. Final project: Design of a Museum of Prayer</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section-grid">
+        <div class="section-marker">Section 07 - Honors &amp; Contact</div>
+        <div class="compact-grid">
+          <div>
+            <div class="minor-head">Honors</div>
+            <div class="stack">
+              <div class="line-item">SAH Membership Grant for Emerging Professionals <span class="meta">2024</span></div>
+              <div class="line-item">National Elites Foundation <span class="meta">2014</span></div>
+              <div class="line-item">Selected Thesis, National Golestan Palace Research Conference <span class="meta">2012</span></div>
+            </div>
+
+            <div class="minor-head" style="margin-top: 28px;">Memberships</div>
+            <div class="stack">
+              <div class="line-item"><span class="mono" style="color: var(--green);">SAH</span> &nbsp;Society of Architectural Historians</div>
+              <div class="line-item"><span class="mono" style="color: var(--green);">ICOMOS</span> &nbsp;International Council on Monuments &amp; Sites (Iran)</div>
+              <div class="line-item"><span class="mono" style="color: var(--green);">AIS</span> &nbsp;Association for Iranian Studies</div>
+              <div class="line-item"><span class="mono" style="color: var(--green);">HIAA</span> &nbsp;Historians of Islamic Art Association</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="minor-head">Languages &amp; Tools</div>
+            <div class="skill-group">
+              <div class="skill-label">Languages</div>
+              <div class="skill-value">Persian &amp; Azeri (native), English (professional), French (B1), German (A2)</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-label">Research tools</div>
+              <div class="skill-value">Citavi, Endnote, Zotero, Scrivener</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-label">Drawing &amp; graphics</div>
+              <div class="skill-value">AutoCAD, SketchUp, Photoshop, 3ds Max</div>
+            </div>
+
+            <div class="minor-head" style="margin-top: 28px;">Contact</div>
+            <a class="contact-link" href="mailto:Haleh.h.yasini@gmail.com">Haleh.h.yasini@gmail.com</a>
+            <a class="contact-link" href="https://www.linkedin.com/in/haleh-hajyasini" target="_blank" rel="noreferrer">linkedin.com/in/haleh-hajyasini</a>
+            <div class="contact-link" aria-label="Location and phone">+98 935 237 7522 - Tehran, Iran</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">Haleh Hajyasini - Architect &amp; architectural historian</div>
+    </footer>
+  </div>
+</body>
+</html>
